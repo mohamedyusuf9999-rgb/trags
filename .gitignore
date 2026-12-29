@@ -1,0 +1,29 @@
+# Local runtime data and secrets
+.env
+.venv/
+node_modules/
+app/frontend/node_modules/
+app/frontend/dist/
+data/
+logs/
+.tmp/
+.cache/
+
+# User-supplied client fixtures and models are private
+fixtures/incoming/
+models/
+*.lmstudio*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
