@@ -33,26 +33,26 @@ T.R.A.G.S (v0.3.0, Phase 3) is a free, open-source, single-user localization sys
 ## Requirements
 
 - Windows 11 (the reference machine has an RTX 2060 6 GB and 16 GB RAM; the deterministic core and hashing retrieval provider need no GPU).
-- Python 3.8 or newer (`I:\TRA System\.venv` currently holds Python 3.8.5).
+- Python 3.8 or newer currently holds Python 3.8.5).
 - Node.js 18+ and npm (only needed to rebuild the frontend; a production build already lives in `app/frontend/dist`).
 - A loopback-capable browser. No internet connection is needed at runtime.
 - Optional, user-supplied locally:
-  - LM Studio (or another OpenAI-compatible server) on loopback for AI proposals. The default local model path is `I:\.lmstudio\models\Qwen3.5-9B-GGUF\Qwen3.5-9B-Q4_K_M.gguf`. T.R.A.G.S does not load model files itself; LM Studio must be running with a model loaded.
-  - BGE-M3 model directory (default `I:\.lmstudio\models\BGE-M3`) plus `sentence-transformers` in the venv to use BGE-M3 embeddings. Neither is present in this checkout, so the deterministic hashing provider is active.
+  - LM Studio (or another OpenAI-compatible server) on loopback for AI proposals. The default local model path is . T.R.A.G.S does not load model files itself; LM Studio must be running with a model loaded.
+  - BGE-M3 model directory  plus `sentence-transformers` in the venv to use BGE-M3 embeddings. Neither is present in this checkout, so the deterministic hashing provider is active.
 
-Everything the project creates — database, stored blobs, exports, reports, logs, caches and temporary files — can stay under `I:\TRA System`.
+Everything the project creates — database, stored blobs, exports, reports, logs, caches and temporary files — can stay under .
 
 ---
 
 ## Quick start (Windows PowerShell)
 
 ```powershell
-Set-Location 'I:\TRA System'
+Set-Location 
 
 # Keep caches and temp files inside the project
-$env:TEMP = 'I:\TRA System\.tmp'
-$env:TMP  = 'I:\TRA System\.tmp'
-$env:PIP_CACHE_DIR = 'I:\TRA System\.cache\pip'
+$env:TEMP = 
+$env:TMP  = 
+$env:PIP_CACHE_DIR = 
 
 # 1. Create the virtual environment (already present in this checkout)
 python -m venv .venv
@@ -67,13 +67,13 @@ npm run build
 Set-Location ..\..
 
 # 4. Run T.R.A.G.S
-.\.venv\Scripts\python.exe -m trags --home 'I:\TRA System' --port 8765 --open
+.\.venv\Scripts\python.exe -m trags --home  --port 8765 --open
 ```
 
 The same command is available as the `trags` script installed in the virtual environment:
 
 ```powershell
-.\.venv\Scripts\trags.exe --home 'I:\TRA System' --port 8765 --open
+.\.venv\Scripts\trags.exe --home  --port 8765 --open
 ```
 
 Open <http://127.0.0.1:8765/> if the browser did not open automatically.
